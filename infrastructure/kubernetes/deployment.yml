@@ -1,0 +1,123 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opengov-rates
+  namespace: opengov
+  labels:
+    app: opengov-rates
+    version: v2.0.0
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: opengov-rates
+  template:
+    metadata:
+      labels:
+        app: opengov-rates
+        version: v2.0.0
+    spec:
+      containers:
+      - name: opengov-rates
+        image: opengov-rates:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+        env:
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: opengov-secrets
+              key: openai-api-key
+        - name: DATABASE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: opengov-config
+              key: database-url
+        - name: LOG_LEVEL
+          value: INFO
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        volumeMounts:
+        - name: data
+          mountPath: /app/data
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: opengov-data-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opengov-rates-service
+  namespace: opengov
+  labels:
+    app: opengov-rates
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8000
+    targetPort: 8000
+    protocol: TCP
+    name: http
+  selector:
+    app: opengov-rates
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opengov-config
+  namespace: opengov
+data:
+  database-url: "postgresql://opengovuser:opengovpass@postgres-service:5432/opengovrates"
+  log-level: "INFO"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: opengov-secrets
+  namespace: opengov
+type: Opaque
+data:
+  openai-api-key: <base64-encoded-openai-api-key>
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: opengov-data-pvc
+  namespace: opengov
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: standard
