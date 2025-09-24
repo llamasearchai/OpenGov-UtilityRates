@@ -1,0 +1,39 @@
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e40af;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#059669;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#10b981;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Icon: Stylized chart/analytics symbol -->
+  <g transform="translate(10, 15)">
+    <!-- Bar chart bars -->
+    <rect x="0" y="15" width="4" height="10" fill="url(#iconGradient)" opacity="0.8"/>
+    <rect x="6" y="10" width="4" height="15" fill="url(#iconGradient)"/>
+    <rect x="12" y="5" width="4" height="20" fill="url(#iconGradient)" opacity="0.8"/>
+    <rect x="18" y="8" width="4" height="17" fill="url(#iconGradient)"/>
+
+    <!-- Trend line -->
+    <path d="M 0 20 L 6 15 L 12 10 L 18 12 L 24 8"
+          stroke="url(#iconGradient)"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+  </g>
+
+  <!-- Text: OpenRates -->
+  <text x="45" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="url(#logoGradient)">
+    OpenRates
+  </text>
+
+  <!-- Tagline -->
+  <text x="45" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#6b7280">
+    Rate Analysis &amp; Advocacy
+  </text>
+</svg>

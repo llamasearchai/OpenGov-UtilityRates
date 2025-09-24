@@ -1,0 +1,110 @@
+version: '3.8'
+
+services:
+  opengov-rates:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: opengov-rates-app
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - DATABASE_URL=sqlite:////app/data/opengovrates.db
+      - LOG_LEVEL=INFO
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://ollama:11434}
+    volumes:
+      - ./data:/app/data
+      - ./static:/app/static
+    depends_on:
+      - ollama
+      - redis
+    networks:
+      - opengov-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: opengov-rates-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./ollama-data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    networks:
+      - opengov-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: opengov-rates-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./redis-data:/data
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    networks:
+      - opengov-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: opengov-rates-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=opengovrates
+      - POSTGRES_USER=opengovuser
+      - POSTGRES_PASSWORD=opengovpass
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+    networks:
+      - opengov-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U opengovuser -d opengovrates"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  nginx:
+    image: nginx:alpine
+    container_name: opengov-rates-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/ssl:ro
+    depends_on:
+      - opengov-rates
+    networks:
+      - opengov-network
+    restart: unless-stopped
+
+volumes:
+  ollama-data:
+  redis-data:
+  postgres-data:
+
+networks:
+  opengov-network:
+    driver: bridge
