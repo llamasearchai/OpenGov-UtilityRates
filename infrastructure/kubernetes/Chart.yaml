@@ -1,0 +1,21 @@
+apiVersion: v2
+name: opengov-rates
+description: A Helm chart for OpenGov-Rates multi-state utility analysis system
+type: application
+version: 2.0.0
+appVersion: "2.0.0"
+home: https://github.com/llamasearchai/OpenRates
+maintainers:
+  - name: Nik Jois
+    email: nikjois@llamasearch.ai
+keywords:
+  - opengov
+  - rates
+  - government
+  - ai
+  - indiana
+  - ohio
+  - california
+  - utility-rates
+  - openai-agents
+  - ratepayer-advocacy

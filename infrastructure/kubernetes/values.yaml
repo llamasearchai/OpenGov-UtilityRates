@@ -1,0 +1,108 @@
+# OpenGov-Rates Helm Chart Values
+
+# Application configuration
+app:
+  name: opengov-rates
+  version: "2.0.0"
+  image: opengov-rates:latest
+  replicas: 3
+  port: 8000
+
+# Environment variables
+environment:
+  LOG_LEVEL: "INFO"
+  DATABASE_URL: "postgresql://opengovuser:opengovpass@postgres-service:5432/opengovrates"
+
+# OpenAI configuration
+openai:
+  apiKey: ""
+  enabled: true
+
+# Database configuration
+database:
+  type: "postgresql"
+  host: "postgres-service"
+  port: 5432
+  name: "opengovrates"
+  user: "opengovuser"
+  password: "opengovpass"
+  sslmode: "require"
+
+# Resource limits and requests
+resources:
+  limits:
+    cpu: 1000m
+    memory: 2Gi
+  requests:
+    cpu: 250m
+    memory: 512Mi
+
+# Horizontal Pod Autoscaler
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+# Service configuration
+service:
+  type: ClusterIP
+  port: 8000
+  annotations: {}
+
+# Ingress configuration
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    kubernetes.io/tls-acme: "true"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+  hosts:
+    - host: opengov-rates.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: opengov-rates-tls
+      hosts:
+        - opengov-rates.example.com
+
+# Persistence configuration
+persistence:
+  enabled: true
+  storageClass: "standard"
+  accessModes: ["ReadWriteOnce"]
+  size: "10Gi"
+  annotations: {}
+
+# Monitoring and logging
+monitoring:
+  enabled: true
+  prometheus:
+    enabled: true
+    port: 9090
+  grafana:
+    enabled: true
+    port: 3000
+
+# Security context
+securityContext:
+  enabled: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+
+# Network policies
+networkPolicy:
+  enabled: true
+  allowFrom:
+    - podSelector:
+        matchLabels:
+          app: opengov-rates
+    - namespaceSelector:
+        matchLabels:
+          name: monitoring
