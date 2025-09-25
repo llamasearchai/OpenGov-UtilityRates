@@ -1,5 +1,7 @@
 # OpenGov-Rates v2.0.0
 
+![OpenGov-UtilityRates Logo](OpenGov-UtilityRates.png)
+
 **Multi-state public utilities rate analysis and cost-of-service system for Indiana, Ohio, and California ratepayer advocacy with OpenAI Agents SDK integration**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
