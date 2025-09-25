@@ -7,30 +7,7 @@ from typing import Any, Dict, List, Optional
 import httpx
 import structlog
 from openai import AsyncOpenAI
-# from openai_agents import Agent, AgentConfig, AgentManager, Tool, tool  # Temporarily commented out for validation
-
-# Mock classes for validation
-class Agent:
-    def __init__(self, config):
-        self.name = config.get("name", "Mock Agent")
-        self.config = config
-
-class AgentConfig(dict):
-    def __init__(self, **kwargs):
-        super().__init__(kwargs)
-        for key, value in kwargs.items():
-            setattr(self, key, value)
-
-class AgentManager:
-    def __init__(self, api_key=None):
-        self.api_key = api_key
-
-class Tool:
-    def __init__(self, func):
-        self.func = func
-
-def tool(func):
-    return func
+from openai_agents import Agent, AgentConfig, AgentManager, Tool, tool
 
 from ..core.config import get_settings
 from ..domain.value_objects import StateCode

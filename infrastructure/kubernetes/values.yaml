@@ -60,14 +60,14 @@ ingress:
     kubernetes.io/tls-acme: "true"
     cert-manager.io/cluster-issuer: "letsencrypt-prod"
   hosts:
-    - host: opengov-rates.example.com
+    - host: opengov-rates.local
       paths:
         - path: /
           pathType: Prefix
   tls:
     - secretName: opengov-rates-tls
       hosts:
-        - opengov-rates.example.com
+        - opengov-rates.local
 
 # Persistence configuration
 persistence:
