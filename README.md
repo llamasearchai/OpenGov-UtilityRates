@@ -10,24 +10,24 @@ OpenRates is a comprehensive, production-grade Python system designed to support
 
 ## Key Features
 
-### 🤖 **AI-Powered Analysis with OpenAI Agents SDK**
+### AI-Powered Analysis with OpenAI Agents SDK
 - **State-Specific Agents**: Specialized AI agents for Indiana (IURC), Ohio (PUCO), and California (CPUC) regulations
 - **Multi-State Comparisons**: Cross-state analysis and benchmarking capabilities
 - **Custom Agent Creation**: Build specialized agents for unique analysis requirements
 - **Advanced Tools**: Rate impact calculators, cost allocation analyzers, and compliance checkers
 
-### 🏛️ **Multi-State Regulatory Support**
+### Multi-State Regulatory Support
 - **Indiana**: IURC compliance, embedded cost methodology, ratepayer advocacy focus
 - **Ohio**: PUCO Electric Security Plans, market competition analysis, grid modernization
 - **California**: CPUC wildfire mitigation, clean energy investments, environmental compliance
 
-### 📊 **Comprehensive Data Integration**
+### Comprehensive Data Integration
 - **Real-time Data Sources**: Live regulatory filings, utility data, and market information
 - **Benchmarking**: Regional and national rate comparisons
 - **Customer Impact Analysis**: Demographic and usage pattern analysis
 - **Policy Tracking**: State-specific regulatory requirements and compliance monitoring
 
-### 🛠️ **Production-Ready Platform**
+### Production-Ready Platform
 - **RESTful API**: Complete FastAPI-based web service with state-specific endpoints
 - **CLI Interface**: Rich command-line interface with state selection and agent commands
 - **Database Integration**: Comprehensive data models with state-specific requirements
